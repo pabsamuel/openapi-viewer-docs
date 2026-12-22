@@ -15,7 +15,7 @@ Email **support@atesensoftware.com** with the subject line **SECURITY**. Include
 
 - **Runs on Atlassian Forge.** The app has no servers of its own and sends nothing to Atesen Software. Data stays in Atlassian's cloud (Forge storage) on your site.
 - **What is stored:** for each migrated page the page ID, title, space name, version numbers, result and error code, plus the Atlassian account ID of the administrator who started the migration. Nothing else; no API definitions, email addresses or display names. Details: [privacy policy](privacy.html).
-- **Retention:** migration records are deleted 30 days after the migration started. A weekly job reports stored account IDs to Atlassian's personal data reporting API and deletes records of closed accounts.
+- **Retention:** migration records are deleted 30 days after the migration was created; the 50 newest are kept. A weekly job reports stored account IDs to Atlassian's personal data reporting API and deletes the records of accounts reported as closed or updated.
 - **Encryption:** stored data and traffic are protected by the Forge platform (TLS in transit, Atlassian-managed encryption at rest). The app implements no cryptography of its own.
 - **Logs** contain counts, status codes and error codes only, never definitions, page content or personal data.
 

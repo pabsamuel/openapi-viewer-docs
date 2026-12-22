@@ -7,7 +7,7 @@ title: Privacy Policy — Atesen OpenAPI & Swagger Viewer for Confluence
 **App:** Atesen OpenAPI & Swagger Viewer for Confluence
 **Publisher:** Atesen Software (independent developer, Türkiye)
 **Contact:** support@atesensoftware.com
-**Last updated:** 22 October 2026
+**Last updated:** 22 December 2026
 
 ## 1. What this app does with data
 
@@ -21,9 +21,11 @@ The app runs inside your Atlassian Cloud site on the Atlassian Forge platform. I
 
 The definition is passed to the reader's browser and rendered there. **The app does not store API definitions, and does not write them to logs.**
 
-**The migration tool** (Confluence administration → Apps) finds macros from older Connect-based Swagger/OpenAPI apps and converts them to the Atesen OpenAPI & Swagger Viewer macro. To show progress, produce a report and let you undo a migration, it stores for each migrated page: the page ID, page title, space name, page version numbers, the result (for example "converted" or "failed") and an error code. It also stores the Atlassian account ID of the administrator who started the migration, so that only that administrator can follow, resume, report on, undo or delete it.
+**The migration tool** (Confluence administration → Apps) finds macros from older Connect-based Swagger/OpenAPI apps and converts them to the Atesen OpenAPI & Swagger Viewer macro. To show progress, produce a report and let you undo a migration, it stores for each migrated page: the page ID, type and title, the space name, page version numbers, the result (for example "converted" or "failed") with its counts, the reason a macro was skipped and an error code. It also stores the Atlassian account ID of the administrator who started the migration, so that only that administrator can follow, resume, report on, undo or delete it.
 
 The app does not store email addresses or display names, and does not read comments, user profiles or any content other than the pages it is asked to scan or migrate. Before each migration action it makes one request for the signed-in user's own administrator status; nothing from that response is stored or logged. When an administrator clicks **Create test page**, the app creates one page with sample macros under the page the administrator chose; nothing about that page is stored by the app.
+
+Two flags for the whole site record whether the request for a Marketplace review was shown or closed. They hold no personal data and have no end date.
 
 ## 2. Where data is stored and where it goes
 
@@ -33,7 +35,7 @@ All processing and storage happen on Atlassian's Forge platform, inside Atlassia
 
 ## 3. How long data is kept
 
-Migration records (including the administrator account ID) are deleted automatically **30 days** after the migration was started. A weekly scheduled function reports the stored administrator account IDs to Atlassian's Forge personal data reporting API; migration records of accounts that Atlassian reports as closed are deleted, and for accounts reported as updated the records are kept and only the re-check time is stored. Uninstalling the app removes the app's storage according to Atlassian's Forge data retention policies. Macro settings, including pasted definitions, are part of your pages and remain under your control in Confluence.
+Migration records (including the administrator account ID) are deleted automatically **30 days** after the migration was created, by a daily job. The 50 newest migrations of a site are kept; older ones are deleted at once, and can then no longer be undone from the app. A weekly scheduled function reports the stored administrator account IDs to Atlassian's Forge personal data reporting API; migration records of accounts that Atlassian reports as closed or updated are deleted. Uninstalling the app removes the app's storage according to Atlassian's Forge data retention policies. Macro settings, including pasted definitions, are part of your pages and remain under your control in Confluence.
 
 ## 4. Logs
 
